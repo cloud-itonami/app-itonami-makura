@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-makura
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.makurafoampillowmanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-makura")
+  (:iri-base "https://itonami.cloud/ns/makura-foam-pillow-manufacturing#")
+
+  (class :makura-foam-pillow-manufacturing/PillowLot
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/lotCode :makura-foam-pillow-manufacturing/productSku :makura-foam-pillow-manufacturing/fillType :makura-foam-pillow-manufacturing/shellMaterial :makura-foam-pillow-manufacturing/recycledCrumbPercent :makura-foam-pillow-manufacturing/productionDate])
+    (:invariant "A lot cannot transition to packaged status unless all linked QcRecords have passRate >= 0.95")
+    (:meaning "governs the state transitions of a pillow lot from production through QC, packaging, shipping, and potential recall"))
+
+  (class :makura-foam-pillow-manufacturing/ProductionCell
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/cellCode :makura-foam-pillow-manufacturing/cellType :makura-foam-pillow-manufacturing/capacityPerHour :makura-foam-pillow-manufacturing/isocyanateHandling :makura-foam-pillow-manufacturing/lastMaintenance :makura-foam-pillow-manufacturing/active])
+    (:invariant "A MaterialAttestation cannot be linked to a ProductionCell unless both brominatedFrExcluded and fragranceAdditiveExcluded are true")
+    (:meaning "enforces constitutional material gates including brominated-FR exclusion and fragrance-additive exclusion"))
+
+  (class :makura-foam-pillow-manufacturing/MaterialAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/attestationId :makura-foam-pillow-manufacturing/materialType :makura-foam-pillow-manufacturing/batchCode :makura-foam-pillow-manufacturing/brominatedFrExcluded :makura-foam-pillow-manufacturing/fragranceAdditiveExcluded :makura-foam-pillow-manufacturing/attestedAt])
+    (:invariant "A RecyclingCertificate's reusedInLotCode must reference a PillowLot with recycledCrumbPercent >= 10.0 by R3")
+    (:meaning "tracks the G13 take-back recycling chain ensuring recycled crumb content meets regulatory thresholds"))
+
+  (class :makura-foam-pillow-manufacturing/QcRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/qcRecordId :makura-foam-pillow-manufacturing/inspectionType :makura-foam-pillow-manufacturing/passRate :makura-foam-pillow-manufacturing/defectCount :makura-foam-pillow-manufacturing/inspectedAt :makura-foam-pillow-manufacturing/inspectorId])
+    (:invariant "A WorkerExposureRecord with exposureLevel exceeding exposureThreshold must have mitigationApplied set to true")
+    (:meaning "monitors and constrains worker chemical exposure levels against regulatory thresholds"))
+
+  (class :makura-foam-pillow-manufacturing/RecyclingCertificate
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/certificateId :makura-foam-pillow-manufacturing/sourceLotCode :makura-foam-pillow-manufacturing/recoveredCrumbWeightKg :makura-foam-pillow-manufacturing/reusedInLotCode :makura-foam-pillow-manufacturing/certifiedAt :makura-foam-pillow-manufacturing/closedLoopVerified])
+    (:invariant "A PillowLot cannot be linked to a ProductionCell where active is false or the cell's capacityPerHour is zero")
+    (:meaning "ensures production cell assignments respect capacity limits and operational status"))
+
+  (class :makura-foam-pillow-manufacturing/WorkerExposureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:makura-foam-pillow-manufacturing/DomainGovernedArtifact])
+    (:primary-key :makura-foam-pillow-manufacturing/entityId)
+    (:required [:makura-foam-pillow-manufacturing/entityId :makura-foam-pillow-manufacturing/exposureRecordId :makura-foam-pillow-manufacturing/workerId :makura-foam-pillow-manufacturing/exposureType :makura-foam-pillow-manufacturing/exposureLevel :makura-foam-pillow-manufacturing/exposureThreshold :makura-foam-pillow-manufacturing/exposedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record tracking a worker's chemical or physical exposure during production operations."))
+
+  (relation :makura-foam-pillow-manufacturing/lotProducedInCell
+    (:from :makura-foam-pillow-manufacturing/PillowLot)
+    (:to :makura-foam-pillow-manufacturing/ProductionCell)
+    (:foreign-key :makura-foam-pillow-manufacturing/entityId))
+
+  (relation :makura-foam-pillow-manufacturing/cellUsesAttestation
+    (:from :makura-foam-pillow-manufacturing/ProductionCell)
+    (:to :makura-foam-pillow-manufacturing/MaterialAttestation)
+    (:foreign-key :makura-foam-pillow-manufacturing/entityId))
+
+  (relation :makura-foam-pillow-manufacturing/lotInspectedByQc
+    (:from :makura-foam-pillow-manufacturing/PillowLot)
+    (:to :makura-foam-pillow-manufacturing/QcRecord)
+    (:foreign-key :makura-foam-pillow-manufacturing/entityId))
+
+  (relation :makura-foam-pillow-manufacturing/lotRecycledViaCertificate
+    (:from :makura-foam-pillow-manufacturing/PillowLot)
+    (:to :makura-foam-pillow-manufacturing/RecyclingCertificate)
+    (:foreign-key :makura-foam-pillow-manufacturing/entityId))
+
+  (relation :makura-foam-pillow-manufacturing/cellExposesWorker
+    (:from :makura-foam-pillow-manufacturing/ProductionCell)
+    (:to :makura-foam-pillow-manufacturing/WorkerExposureRecord)
+    (:foreign-key :makura-foam-pillow-manufacturing/entityId))
+
+  (action :makura-foam-pillow-manufacturing/initiate-pillow-lot
+    (:target :makura-foam-pillow-manufacturing/PillowLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new pillow lot record and sets status to in-production, linking to the designated production cells."))
+
+  (action :makura-foam-pillow-manufacturing/record-qc-inspection
+    (:target :makura-foam-pillow-manufacturing/QcRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a quality control inspection result against a pillow lot, updating the lot status accordingly."))
+
+  (action :makura-foam-pillow-manufacturing/certify-material-attestation
+    (:target :makura-foam-pillow-manufacturing/MaterialAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks."))
+
+  (action :makura-foam-pillow-manufacturing/issue-recycling-certificate
+    (:target :makura-foam-pillow-manufacturing/RecyclingCertificate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination."))
+
+  (action :makura-foam-pillow-manufacturing/log-worker-exposure
+    (:target :makura-foam-pillow-manufacturing/WorkerExposureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a chemical or physical exposure event for a worker operating within a production cell."))
+
+)
