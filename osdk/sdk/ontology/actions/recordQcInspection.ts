@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordQcInspection {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,17 +56,23 @@ export namespace recordQcInspection {
     inspectedAt: {
       displayName: 'InspectedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    inspectionType: {
-      displayName: 'InspectionType';
+    inspectorId: {
+      displayName: 'InspectorId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    inspectorId: {
-      displayName: 'InspectorId';
+    isPassed: {
+      displayName: 'IsPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,10 +83,10 @@ export namespace recordQcInspection {
       nullable: false;
       type: 'double';
     };
-    qcRecordId: {
-      displayName: 'QcRecordId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +104,11 @@ export namespace recordQcInspection {
   };
 
   /**
-   * Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.
+   * Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly defectCount?: ActionParam.PrimitiveType<'integer'> | null;
@@ -107,15 +121,17 @@ export namespace recordQcInspection {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly inspectedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly inspectionType: ActionParam.PrimitiveType<'string'>;
+    readonly inspectorId: ActionParam.PrimitiveType<'string'>;
 
-    readonly inspectorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly passRate: ActionParam.PrimitiveType<'double'>;
 
-    readonly qcRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace recordQcInspection {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.
+     * Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordQcInspection.Params,
@@ -140,30 +156,32 @@ export namespace recordQcInspection {
 }
 
 /**
- * Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.
+ * Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} [defectCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [inspectedAt]
- * @param {ActionParam.PrimitiveType<"string">} inspectionType
- * @param {ActionParam.PrimitiveType<"string">} [inspectorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} inspectedAt
+ * @param {ActionParam.PrimitiveType<"string">} inspectorId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} passRate
- * @param {ActionParam.PrimitiveType<"string">} qcRecordId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordQcInspection extends ActionDefinition<recordQcInspection.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordQcInspection';
-    description: 'Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.';
+    description: 'Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.';
     displayName: 'Record QC Inspection';
     modifiedEntities: {
       QcRecord: {

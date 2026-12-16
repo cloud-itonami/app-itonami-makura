@@ -2,7 +2,7 @@
   "actionTypes": {
     "certify-material-attestation": {
       "apiName": "certify-material-attestation",
-      "description": "Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.",
+      "description": "Issues or updates a material attestation with validation digest and FR exclusion flag.",
       "displayName": "Certify Material Attestation",
       "operations": [
         {
@@ -11,22 +11,13 @@
         }
       ],
       "parameters": {
-        "attestationId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AttestationId",
-          "required": true,
-          "typeClasses": []
-        },
         "attestedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "AttestedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "batchCode": {
@@ -38,12 +29,12 @@
           "required": true,
           "typeClasses": []
         },
-        "brominatedFrExcluded": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BrominatedFrExcluded",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -101,15 +92,6 @@
             }
           }
         },
-        "fragranceAdditiveExcluded": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "FragranceAdditiveExcluded",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -145,6 +127,15 @@
             }
           }
         },
+        "isBrominatedFrExcluded": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsBrominatedFrExcluded",
+          "required": false,
+          "typeClasses": []
+        },
         "materialType": {
           "dataType": {
             "type": "string"
@@ -152,6 +143,33 @@
           "description": "",
           "displayName": "MaterialType",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recycledContentPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RecycledContentPercent",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "initiate-pillow-lot": {
       "apiName": "initiate-pillow-lot",
-      "description": "Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.",
+      "description": "Creates a new pillow lot with assigned lot code, product SKU, and target quantity.",
       "displayName": "Initiate Pillow Lot",
       "operations": [
         {
@@ -187,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedQuantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CompletedQuantity",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,15 +277,6 @@
             }
           }
         },
-        "fillType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FillType",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -285,6 +312,24 @@
             }
           }
         },
+        "initiatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InitiatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "isClosed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsClosed",
+          "required": false,
+          "typeClasses": []
+        },
         "lotCode": {
           "dataType": {
             "type": "string"
@@ -292,6 +337,15 @@
           "description": "",
           "displayName": "LotCode",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "productSku": {
@@ -303,30 +357,21 @@
           "required": true,
           "typeClasses": []
         },
-        "productionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ProductionDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "recycledCrumbPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RecycledCrumbPercent",
-          "required": false,
-          "typeClasses": []
-        },
-        "shellMaterial": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ShellMaterial",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetQuantity": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TargetQuantity",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "issue-recycling-certificate": {
       "apiName": "issue-recycling-certificate",
-      "description": "Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.",
+      "description": "Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.",
       "displayName": "Issue Recycling Certificate",
       "operations": [
         {
@@ -363,31 +408,22 @@
         }
       ],
       "parameters": {
-        "certificateId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CertificateId",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificateCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertificateCode",
           "required": true,
-          "typeClasses": []
-        },
-        "certifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CertifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "closedLoopVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ClosedLoopVerified",
-          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -397,6 +433,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "destinationLotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DestinationLotId",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -479,31 +524,49 @@
             }
           }
         },
-        "recoveredCrumbWeightKg": {
+        "isClosedLoop": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsClosedLoop",
+          "required": false,
+          "typeClasses": []
+        },
+        "issuedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IssuedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recycledWeightKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RecoveredCrumbWeightKg",
+          "displayName": "RecycledWeightKg",
           "required": true,
           "typeClasses": []
         },
-        "reusedInLotCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReusedInLotCode",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "sourceLotCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceLotCode",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +593,7 @@
     },
     "log-worker-exposure": {
       "apiName": "log-worker-exposure",
-      "description": "Records a chemical or physical exposure event for a worker operating within a production cell.",
+      "description": "Records a worker's chemical or physical exposure event with level measurement and follow-up flag.",
       "displayName": "Log Worker Exposure",
       "operations": [
         {
@@ -539,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -593,40 +665,13 @@
             }
           }
         },
-        "exposedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExposedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "exposureLevel": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "ExposureLevel",
-          "required": false,
-          "typeClasses": []
-        },
-        "exposureRecordId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExposureRecordId",
           "required": true,
-          "typeClasses": []
-        },
-        "exposureThreshold": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ExposureThreshold",
-          "required": false,
           "typeClasses": []
         },
         "exposureType": {
@@ -673,6 +718,42 @@
             }
           }
         },
+        "loggedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LoggedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresMedicalFollowUp": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresMedicalFollowUp",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,7 +787,7 @@
     },
     "record-qc-inspection": {
       "apiName": "record-qc-inspection",
-      "description": "Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.",
+      "description": "Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.",
       "displayName": "Record QC Inspection",
       "operations": [
         {
@@ -715,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -819,15 +909,6 @@
           },
           "description": "",
           "displayName": "InspectedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "inspectionType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InspectionType",
           "required": true,
           "typeClasses": []
         },
@@ -837,6 +918,24 @@
           },
           "description": "",
           "displayName": "InspectorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "isPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -849,13 +948,13 @@
           "required": true,
           "typeClasses": []
         },
-        "qcRecordId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "QcRecordId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -883,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-makura under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "MaterialAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,12 +1093,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedByCells",
+          "apiName": "pillowLots",
           "cardinality": "ONE",
-          "displayName": "usedByCells",
+          "displayName": "pillowLots",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProductionCell.cell-uses-attestation.MaterialAttestation",
-          "objectTypeApiName": "ProductionCell",
+          "linkTypeRid": "ri.PillowLot.pillow-lot-contains-material-attestation.MaterialAttestation",
+          "objectTypeApiName": "PillowLot",
           "status": "ACTIVE"
         }
       ],
@@ -1015,7 +1106,7 @@
         "aliases": [],
         "apiName": "MaterialAttestation",
         "datasources": [],
-        "description": "A verified attestation record for a raw or intermediate material batch used in pillow production.",
+        "description": "A certified attestation for a raw or intermediate material batch (fabric, foam, polyol, isocyanate) used in pillow production.",
         "displayName": "Material Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1025,18 +1116,6 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AttestationId",
-            "rid": "ri.MaterialAttestation.attestationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "attestedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1061,12 +1140,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "brominatedFrExcluded": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "BrominatedFrExcluded",
-            "rid": "ri.MaterialAttestation.brominatedFrExcluded",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaterialAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1121,18 +1200,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fragranceAdditiveExcluded": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "FragranceAdditiveExcluded",
-            "rid": "ri.MaterialAttestation.fragranceAdditiveExcluded",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1145,12 +1212,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isBrominatedFrExcluded": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsBrominatedFrExcluded",
+            "rid": "ri.MaterialAttestation.isBrominatedFrExcluded",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "materialType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "MaterialType",
             "rid": "ri.MaterialAttestation.materialType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaterialAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recycledContentPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RecycledContentPercent",
+            "rid": "ri.MaterialAttestation.recycledContentPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaterialAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1191,7 +1306,7 @@
     "PillowLot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,27 +1315,55 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedLots",
+          "apiName": "materialAttestations",
           "cardinality": "MANY",
-          "displayName": "producedLots",
-          "linkTypeRid": "ri.PillowLot.lot-produced-in-cell.ProductionCell",
-          "objectTypeApiName": "ProductionCell",
+          "displayName": "materialAttestations",
+          "linkTypeRid": "ri.PillowLot.pillow-lot-contains-material-attestation.MaterialAttestation",
+          "objectTypeApiName": "MaterialAttestation",
           "status": "ACTIVE"
         },
         {
           "apiName": "qcRecords",
           "cardinality": "MANY",
           "displayName": "qcRecords",
-          "linkTypeRid": "ri.PillowLot.lot-inspected-by-qc.QcRecord",
+          "linkTypeRid": "ri.PillowLot.pillow-lot-has-qc-record.QcRecord",
           "objectTypeApiName": "QcRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "recyclingCertificates",
-          "cardinality": "MANY",
-          "displayName": "recyclingCertificates",
-          "linkTypeRid": "ri.PillowLot.lot-recycled-via-certificate.RecyclingCertificate",
+          "apiName": "productionCell",
+          "cardinality": "ONE",
+          "displayName": "productionCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProductionCell.production-cell-processes-pillow-lot.PillowLot",
+          "objectTypeApiName": "ProductionCell",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "recyclingCertificate",
+          "cardinality": "ONE",
+          "displayName": "recyclingCertificate",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RecyclingCertificate.recycling-certificate-feeds-pillow-lot.PillowLot",
           "objectTypeApiName": "RecyclingCertificate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.makura-foam-pillow-manufacturing-to-repository-anchor.PillowLot",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.makura-foam-pillow-manufacturing-to-canonical-parent.PillowLot",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1238,6 +1381,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PillowLot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedQuantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CompletedQuantity",
+            "rid": "ri.PillowLot.completedQuantity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1286,24 +1453,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fillType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FillType",
-            "rid": "ri.PillowLot.fillType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.PillowLot.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "initiatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InitiatedAt",
+            "rid": "ri.PillowLot.initiatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isClosed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsClosed",
+            "rid": "ri.PillowLot.isClosed",
             "status": {
               "type": "active"
             },
@@ -1322,6 +1501,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PillowLot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "productSku": {
             "dataType": {
               "type": "string"
@@ -1334,36 +1525,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "productionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ProductionDate",
-            "rid": "ri.PillowLot.productionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recycledCrumbPercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RecycledCrumbPercent",
-            "rid": "ri.PillowLot.recycledCrumbPercent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "shellMaterial": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ShellMaterial",
-            "rid": "ri.PillowLot.shellMaterial",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PillowLot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetQuantity": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetQuantity",
+            "rid": "ri.PillowLot.targetQuantity",
             "status": {
               "type": "active"
             },
@@ -1404,7 +1583,7 @@
     "ProductionCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1413,27 +1592,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCells",
-          "cardinality": "ONE",
-          "displayName": "sourceCells",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PillowLot.lot-produced-in-cell.ProductionCell",
+          "apiName": "processedPillowLots",
+          "cardinality": "MANY",
+          "displayName": "processedPillowLots",
+          "linkTypeRid": "ri.ProductionCell.production-cell-processes-pillow-lot.PillowLot",
           "objectTypeApiName": "PillowLot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "requiredAttestations",
-          "cardinality": "MANY",
-          "displayName": "requiredAttestations",
-          "linkTypeRid": "ri.ProductionCell.cell-uses-attestation.MaterialAttestation",
-          "objectTypeApiName": "MaterialAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "exposureRecords",
-          "cardinality": "MANY",
-          "displayName": "exposureRecords",
-          "linkTypeRid": "ri.ProductionCell.cell-exposes-worker.WorkerExposureRecord",
+          "apiName": "productionCell",
+          "cardinality": "ONE",
+          "displayName": "productionCell",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WorkerExposureRecord.worker-exposure-record-linked-to-production-cell.ProductionCell",
           "objectTypeApiName": "WorkerExposureRecord",
           "status": "ACTIVE"
         }
@@ -1442,7 +1613,7 @@
         "aliases": [],
         "apiName": "ProductionCell",
         "datasources": [],
-        "description": "A manufacturing cell responsible for a specific process step in the pillow production chain.",
+        "description": "A manufacturing cell (e.g., foam blowing, shredding, sewing, packaging) within the pillow production line.",
         "displayName": "Production Cell",
         "icon": {
           "color": "#2D72D2",
@@ -1452,12 +1623,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.ProductionCell.active",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProductionCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1488,24 +1659,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cellType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellType",
-            "rid": "ri.ProductionCell.cellType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProductionCell.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.ProductionCell.displayName",
             "status": {
               "type": "active"
             },
@@ -1560,24 +1731,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isocyanateHandling": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsocyanateHandling",
-            "rid": "ri.ProductionCell.isocyanateHandling",
+            "displayName": "IsActive",
+            "rid": "ri.ProductionCell.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastMaintenance": {
+          "lastMaintenanceAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastMaintenance",
-            "rid": "ri.ProductionCell.lastMaintenance",
+            "displayName": "LastMaintenanceAt",
+            "rid": "ri.ProductionCell.lastMaintenanceAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProductionCell.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProductionCell.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1618,7 +1813,7 @@
     "QcRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1627,11 +1822,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "inspectedLot",
+          "apiName": "pillowLot",
           "cardinality": "ONE",
-          "displayName": "inspectedLot",
+          "displayName": "pillowLot",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PillowLot.lot-inspected-by-qc.QcRecord",
+          "linkTypeRid": "ri.PillowLot.pillow-lot-has-qc-record.QcRecord",
           "objectTypeApiName": "PillowLot",
           "status": "ACTIVE"
         }
@@ -1640,8 +1835,8 @@
         "aliases": [],
         "apiName": "QcRecord",
         "datasources": [],
-        "description": "A quality control inspection record for a pillow lot or individual unit.",
-        "displayName": "Quality Control Record",
+        "description": "A quality control inspection record for a pillow lot or production cell output.",
+        "displayName": "QC Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1650,6 +1845,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QcRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1734,24 +1941,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inspectionType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InspectionType",
-            "rid": "ri.QcRecord.inspectionType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "inspectorId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "InspectorId",
             "rid": "ri.QcRecord.inspectorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPassed",
+            "rid": "ri.QcRecord.isPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QcRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1770,12 +1989,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qcRecordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "QcRecordId",
-            "rid": "ri.QcRecord.qcRecordId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QcRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1816,7 +2035,7 @@
     "RecyclingCertificate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1825,11 +2044,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceLot",
-          "cardinality": "ONE",
-          "displayName": "sourceLot",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PillowLot.lot-recycled-via-certificate.RecyclingCertificate",
+          "apiName": "destinationPillowLots",
+          "cardinality": "MANY",
+          "displayName": "destinationPillowLots",
+          "linkTypeRid": "ri.RecyclingCertificate.recycling-certificate-feeds-pillow-lot.PillowLot",
           "objectTypeApiName": "PillowLot",
           "status": "ACTIVE"
         }
@@ -1838,7 +2056,7 @@
         "aliases": [],
         "apiName": "RecyclingCertificate",
         "datasources": [],
-        "description": "A certificate documenting the take-back and recycling of a pillow lot under the closed-loop G13 chain.",
+        "description": "A certificate issued for take-back recycling of end-of-life pillows, tracking recycled crumb reuse.",
         "displayName": "Recycling Certificate",
         "icon": {
           "color": "#2D72D2",
@@ -1848,36 +2066,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "certificateId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CertificateId",
-            "rid": "ri.RecyclingCertificate.certificateId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecyclingCertificate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "certifiedAt": {
+          "certificateCode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CertifiedAt",
-            "rid": "ri.RecyclingCertificate.certifiedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "closedLoopVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ClosedLoopVerified",
-            "rid": "ri.RecyclingCertificate.closedLoopVerified",
+            "displayName": "CertificateCode",
+            "rid": "ri.RecyclingCertificate.certificateCode",
             "status": {
               "type": "active"
             },
@@ -1890,6 +2096,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RecyclingCertificate.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "destinationLotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DestinationLotId",
+            "rid": "ri.RecyclingCertificate.destinationLotId",
             "status": {
               "type": "active"
             },
@@ -1944,36 +2162,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recoveredCrumbWeightKg": {
+          "isClosedLoop": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsClosedLoop",
+            "rid": "ri.RecyclingCertificate.isClosedLoop",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "issuedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IssuedAt",
+            "rid": "ri.RecyclingCertificate.issuedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecyclingCertificate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recycledWeightKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RecoveredCrumbWeightKg",
-            "rid": "ri.RecyclingCertificate.recoveredCrumbWeightKg",
+            "displayName": "RecycledWeightKg",
+            "rid": "ri.RecyclingCertificate.recycledWeightKg",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reusedInLotCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReusedInLotCode",
-            "rid": "ri.RecyclingCertificate.reusedInLotCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceLotCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceLotCode",
-            "rid": "ri.RecyclingCertificate.sourceLotCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecyclingCertificate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2014,7 +2256,7 @@
     "WorkerExposureRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2023,11 +2265,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "exposureCell",
-          "cardinality": "ONE",
-          "displayName": "exposureCell",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProductionCell.cell-exposes-worker.WorkerExposureRecord",
+          "apiName": "exposureRecords",
+          "cardinality": "MANY",
+          "displayName": "exposureRecords",
+          "linkTypeRid": "ri.WorkerExposureRecord.worker-exposure-record-linked-to-production-cell.ProductionCell",
           "objectTypeApiName": "ProductionCell",
           "status": "ACTIVE"
         }
@@ -2036,7 +2277,7 @@
         "aliases": [],
         "apiName": "WorkerExposureRecord",
         "datasources": [],
-        "description": "A record tracking a worker's chemical or physical exposure during production operations.",
+        "description": "A record of a worker's chemical or physical exposure during production, tracked for safety compliance.",
         "displayName": "Worker Exposure Record",
         "icon": {
           "color": "#2D72D2",
@@ -2046,6 +2287,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WorkerExposureRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2094,48 +2347,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "exposedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExposedAt",
-            "rid": "ri.WorkerExposureRecord.exposedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "exposureLevel": {
             "dataType": {
               "type": "double"
             },
             "displayName": "ExposureLevel",
             "rid": "ri.WorkerExposureRecord.exposureLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exposureRecordId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExposureRecordId",
-            "rid": "ri.WorkerExposureRecord.exposureRecordId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exposureThreshold": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExposureThreshold",
-            "rid": "ri.WorkerExposureRecord.exposureThreshold",
             "status": {
               "type": "active"
             },
@@ -2160,6 +2377,54 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.WorkerExposureRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "loggedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LoggedAt",
+            "rid": "ri.WorkerExposureRecord.loggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WorkerExposureRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WorkerExposureRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresMedicalFollowUp": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresMedicalFollowUp",
+            "rid": "ri.WorkerExposureRecord.requiresMedicalFollowUp",
             "status": {
               "type": "active"
             },
@@ -2208,54 +2473,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "makuraFoamPillowManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "makuraFoamPillowManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.makura-foam-pillow-manufacturing-to-repository-anchor.PillowLot",
+          "objectTypeApiName": "PillowLot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "makuraFoamPillowManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "makuraFoamPillowManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.makura-foam-pillow-manufacturing-to-canonical-parent.PillowLot",
+          "objectTypeApiName": "PillowLot",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMakura",
-    "description": "Tier-B actor ontology for foam pillow manufacturing covering production cells, material attestations, quality control, take-back recycling, and worker exposure tracking.",
-    "displayName": "Makura Foam Pillow Manufacturing Ontology",
+    "description": "Governed ontology for foam pillow manufacturing covering production cells, material attestations, QC records, recycling certificates, and worker exposure tracking.",
+    "displayName": "Makura Foam Pillow Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-makura-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

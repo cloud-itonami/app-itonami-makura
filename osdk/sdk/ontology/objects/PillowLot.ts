@@ -1,9 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionCell } from './ProductionCell.js';
+import type { MaterialAttestation } from './MaterialAttestation.js';
 import type { QcRecord } from './QcRecord.js';
+import type { ProductionCell } from './ProductionCell.js';
 import type { RecyclingCertificate } from './RecyclingCertificate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +22,45 @@ import type {
 
 export namespace PillowLot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedQuantity'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fillType'
     | 'governanceStatus'
+    | 'initiatedAt'
+    | 'isClosed'
     | 'lotCode'
-    | 'productionDate'
+    | 'ontologyVerificationState'
     | 'productSku'
-    | 'recycledCrumbPercent'
-    | 'shellMaterial'
+    | 'repositoryAnchorId'
+    | 'targetQuantity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedLots: ProductionCell.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly materialAttestations: MaterialAttestation.ObjectSet;
+    readonly productionCell: $SingleLinkAccessor<ProductionCell>;
     readonly qcRecords: QcRecord.ObjectSet;
-    readonly recyclingCertificates: RecyclingCertificate.ObjectSet;
+    readonly recyclingCertificate: $SingleLinkAccessor<RecyclingCertificate>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedQuantity'
+     */
+    readonly completedQuantity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +88,21 @@ export namespace PillowLot {
     /**
      *   property status: active
      *
-     *   display name: 'FillType'
-     */
-    readonly fillType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InitiatedAt'
+     */
+    readonly initiatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsClosed'
+     */
+    readonly isClosed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +112,9 @@ export namespace PillowLot {
     /**
      *   property status: active
      *
-     *   display name: 'ProductionDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly productionDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +124,15 @@ export namespace PillowLot {
     /**
      *   property status: active
      *
-     *   display name: 'RecycledCrumbPercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recycledCrumbPercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShellMaterial'
+     *   display name: 'TargetQuantity'
      */
-    readonly shellMaterial: $PropType['string'] | undefined;
+    readonly targetQuantity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -157,20 +184,35 @@ export interface PillowLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedLots: $ObjectMetadata.Link<ProductionCell, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      materialAttestations: $ObjectMetadata.Link<MaterialAttestation, true>;
+      productionCell: $ObjectMetadata.Link<ProductionCell, false>;
       qcRecords: $ObjectMetadata.Link<QcRecord, true>;
-      recyclingCertificates: $ObjectMetadata.Link<RecyclingCertificate, true>;
+      recyclingCertificate: $ObjectMetadata.Link<RecyclingCertificate, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedQuantity'
+       */
+      completedQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +240,21 @@ export interface PillowLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FillType'
-       */
-      fillType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InitiatedAt'
+       */
+      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsClosed'
+       */
+      isClosed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +264,9 @@ export interface PillowLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProductionDate'
+       *   display name: 'OntologyVerificationState'
        */
-      productionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +276,15 @@ export interface PillowLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecycledCrumbPercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      recycledCrumbPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShellMaterial'
+       *   display name: 'TargetQuantity'
        */
-      shellMaterial: $PropertyDef<'string', 'nullable', 'single'>;
+      targetQuantity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

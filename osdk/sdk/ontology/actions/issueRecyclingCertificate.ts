@@ -11,29 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueRecyclingCertificate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    certificateId: {
-      displayName: 'CertificateId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certificateCode: {
+      displayName: 'CertificateCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    certifiedAt: {
-      displayName: 'CertifiedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    closedLoopVerified: {
-      displayName: 'ClosedLoopVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    destinationLotId: {
+      displayName: 'DestinationLotId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,22 +59,34 @@ export namespace issueRecyclingCertificate {
       nullable: false;
       type: 'string';
     };
-    recoveredCrumbWeightKg: {
-      displayName: 'RecoveredCrumbWeightKg';
+    isClosedLoop: {
+      displayName: 'IsClosedLoop';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    issuedAt: {
+      displayName: 'IssuedAt';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
-    reusedInLotCode: {
-      displayName: 'ReusedInLotCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourceLotCode: {
-      displayName: 'SourceLotCode';
+    recycledWeightKg: {
+      displayName: 'RecycledWeightKg';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,16 +104,16 @@ export namespace issueRecyclingCertificate {
   };
 
   /**
-   * Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.
+   * Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.
    */
   export interface Params {
-    readonly certificateId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly certifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly closedLoopVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly certificateCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly destinationLotId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,11 +123,15 @@ export namespace issueRecyclingCertificate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recoveredCrumbWeightKg: ActionParam.PrimitiveType<'double'>;
+    readonly isClosedLoop?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reusedInLotCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sourceLotCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recycledWeightKg: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace issueRecyclingCertificate {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.
+     * Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueRecyclingCertificate.Params,
@@ -140,30 +156,32 @@ export namespace issueRecyclingCertificate {
 }
 
 /**
- * Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.
+ * Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} certificateId
- * @param {ActionParam.PrimitiveType<"timestamp">} [certifiedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [closedLoopVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} certificateCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [destinationLotId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} recoveredCrumbWeightKg
- * @param {ActionParam.PrimitiveType<"string">} [reusedInLotCode]
- * @param {ActionParam.PrimitiveType<"string">} sourceLotCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isClosedLoop]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} recycledWeightKg
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueRecyclingCertificate extends ActionDefinition<issueRecyclingCertificate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueRecyclingCertificate';
-    description: 'Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.';
+    description: 'Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.';
     displayName: 'Issue Recycling Certificate';
     modifiedEntities: {
       RecyclingCertificate: {

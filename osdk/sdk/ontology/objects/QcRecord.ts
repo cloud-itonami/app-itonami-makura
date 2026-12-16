@@ -17,6 +17,7 @@ import type {
 
 export namespace QcRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'defectCount'
     | 'egressPermitted'
@@ -24,18 +25,25 @@ export namespace QcRecord {
     | 'executionMode'
     | 'governanceStatus'
     | 'inspectedAt'
-    | 'inspectionType'
     | 'inspectorId'
+    | 'isPassed'
+    | 'ontologyVerificationState'
     | 'passRate'
-    | 'qcRecordId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly inspectedLot: $SingleLinkAccessor<PillowLot>;
+    readonly pillowLot: $SingleLinkAccessor<PillowLot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +89,21 @@ export namespace QcRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InspectionType'
-     */
-    readonly inspectionType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'InspectorId'
      */
     readonly inspectorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsPassed'
+     */
+    readonly isPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +113,9 @@ export namespace QcRecord {
     /**
      *   property status: active
      *
-     *   display name: 'QcRecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qcRecordId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface QcRecord extends $ObjectTypeDefinition {
     strictProps: QcRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QcRecord';
-    description: 'A quality control inspection record for a pillow lot or individual unit.';
-    displayName: 'Quality Control Record';
+    description: 'A quality control inspection record for a pillow lot or production cell output.';
+    displayName: 'QC Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +167,24 @@ export interface QcRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inspectedLot: $ObjectMetadata.Link<PillowLot, false>;
+      pillowLot: $ObjectMetadata.Link<PillowLot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +230,21 @@ export interface QcRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectionType'
-       */
-      inspectionType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'InspectorId'
        */
       inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsPassed'
+       */
+      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +254,9 @@ export interface QcRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QcRecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      qcRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PillowLot } from './PillowLot.js';
-import type { MaterialAttestation } from './MaterialAttestation.js';
 import type { WorkerExposureRecord } from './WorkerExposureRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,33 +18,34 @@ import type {
 
 export namespace ProductionCell {
   export type PropertyKeys =
-    | 'active'
+    | 'canonicalTargetId'
     | 'capacityPerHour'
     | 'cellCode'
-    | 'cellType'
     | 'createdAt'
+    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isocyanateHandling'
-    | 'lastMaintenance'
+    | 'isActive'
+    | 'lastMaintenanceAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly exposureRecords: WorkerExposureRecord.ObjectSet;
-    readonly requiredAttestations: MaterialAttestation.ObjectSet;
-    readonly sourceCells: $SingleLinkAccessor<PillowLot>;
+    readonly processedPillowLots: PillowLot.ObjectSet;
+    readonly productionCell: $SingleLinkAccessor<WorkerExposureRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,15 +61,15 @@ export namespace ProductionCell {
     /**
      *   property status: active
      *
-     *   display name: 'CellType'
-     */
-    readonly cellType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisplayName'
+     */
+    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +97,27 @@ export namespace ProductionCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsocyanateHandling'
+     *   display name: 'IsActive'
      */
-    readonly isocyanateHandling: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenance'
+     *   display name: 'LastMaintenanceAt'
      */
-    readonly lastMaintenance: $PropType['timestamp'] | undefined;
+    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +160,7 @@ export interface ProductionCell extends $ObjectTypeDefinition {
     strictProps: ProductionCell.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProductionCell';
-    description: 'A manufacturing cell responsible for a specific process step in the pillow production chain.';
+    description: 'A manufacturing cell (e.g., foam blowing, shredding, sewing, packaging) within the pillow production line.';
     displayName: 'Production Cell';
     icon: {
       type: 'blueprint';
@@ -157,15 +169,14 @@ export interface ProductionCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposureRecords: $ObjectMetadata.Link<WorkerExposureRecord, true>;
-      requiredAttestations: $ObjectMetadata.Link<MaterialAttestation, true>;
-      sourceCells: $ObjectMetadata.Link<PillowLot, false>;
+      processedPillowLots: $ObjectMetadata.Link<PillowLot, true>;
+      productionCell: $ObjectMetadata.Link<WorkerExposureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +185,9 @@ export interface ProductionCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +203,15 @@ export interface ProductionCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CellType'
-       */
-      cellType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisplayName'
+       */
+      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +239,27 @@ export interface ProductionCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsocyanateHandling'
+       *   display name: 'IsActive'
        */
-      isocyanateHandling: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenance'
+       *   display name: 'LastMaintenanceAt'
        */
-      lastMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

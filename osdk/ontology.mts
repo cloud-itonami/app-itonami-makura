@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-makura under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -92,14 +136,17 @@ export const objPillowLot = defineObject({
     entityId: str(),
     lotCode: str(),
     productSku: str(),
-    fillType: str(),
-    shellMaterial: str(),
-    recycledCrumbPercent: dbl(),
-    productionDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    initiatedAt: ts(),
+    targetQuantity: int(),
+    completedQuantity: int(),
+    isClosed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,24 @@ export const objProductionCell = defineObject({
   apiName: "ProductionCell",
   displayName: "Production Cell",
   pluralDisplayName: "Production Cells",
-  description: "A manufacturing cell responsible for a specific process step in the pillow production chain.",
+  description: "A manufacturing cell (e.g., foam blowing, shredding, sewing, packaging) within the pillow production line.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cellCode: str(),
-    cellType: str(),
+    displayName: str(),
+    isActive: bool(),
     capacityPerHour: int(),
-    isocyanateHandling: bool(),
-    lastMaintenance: ts(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastMaintenanceAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,22 +183,24 @@ export const objMaterialAttestation = defineObject({
   apiName: "MaterialAttestation",
   displayName: "Material Attestation",
   pluralDisplayName: "Material Attestations",
-  description: "A verified attestation record for a raw or intermediate material batch used in pillow production.",
+  description: "A certified attestation for a raw or intermediate material batch (fabric, foam, polyol, isocyanate) used in pillow production.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    attestationId: str(),
     materialType: str(),
     batchCode: str(),
-    brominatedFrExcluded: bool(),
-    fragranceAdditiveExcluded: bool(),
     attestedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isBrominatedFrExcluded: bool(),
+    recycledContentPercent: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,24 +208,26 @@ export const objMaterialAttestation = defineObject({
 
 export const objQcRecord = defineObject({
   apiName: "QcRecord",
-  displayName: "Quality Control Record",
-  pluralDisplayName: "Quality Control Records",
-  description: "A quality control inspection record for a pillow lot or individual unit.",
+  displayName: "QC Record",
+  pluralDisplayName: "QC Records",
+  description: "A quality control inspection record for a pillow lot or production cell output.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    qcRecordId: str(),
-    inspectionType: str(),
-    passRate: dbl(),
-    defectCount: int(),
     inspectedAt: ts(),
     inspectorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    passRate: dbl(),
+    defectCount: int(),
+    isPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -184,22 +237,24 @@ export const objRecyclingCertificate = defineObject({
   apiName: "RecyclingCertificate",
   displayName: "Recycling Certificate",
   pluralDisplayName: "Recycling Certificates",
-  description: "A certificate documenting the take-back and recycling of a pillow lot under the closed-loop G13 chain.",
+  description: "A certificate issued for take-back recycling of end-of-life pillows, tracking recycled crumb reuse.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    certificateId: str(),
-    sourceLotCode: str(),
-    recoveredCrumbWeightKg: dbl(),
-    reusedInLotCode: str(),
-    certifiedAt: ts(),
-    closedLoopVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    certificateCode: str(),
+    issuedAt: ts(),
+    recycledWeightKg: dbl(),
+    destinationLotId: str(),
+    isClosedLoop: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,75 +264,54 @@ export const objWorkerExposureRecord = defineObject({
   apiName: "WorkerExposureRecord",
   displayName: "Worker Exposure Record",
   pluralDisplayName: "Worker Exposure Records",
-  description: "A record tracking a worker's chemical or physical exposure during production operations.",
+  description: "A record of a worker's chemical or physical exposure during production, tracked for safety compliance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    exposureRecordId: str(),
     workerId: str(),
     exposureType: str(),
     exposureLevel: dbl(),
-    exposureThreshold: dbl(),
-    exposedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    loggedAt: ts(),
+    requiresMedicalFollowUp: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkLotProducedInCell = defineLink({
-  apiName: "lotProducedInCell",
+export const linkPillowLotContainsMaterialAttestation = defineLink({
+  apiName: "pillowLotContainsMaterialAttestation",
   one: {
     object: objPillowLot,
     metadata: {
-      apiName: "producedLots",
-      displayName: "producedLots",
-      pluralDisplayName: "producedLots",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objProductionCell,
-    metadata: {
-      apiName: "sourceCells",
-      displayName: "sourceCells",
-      pluralDisplayName: "sourceCells",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCellUsesAttestation = defineLink({
-  apiName: "cellUsesAttestation",
-  one: {
-    object: objProductionCell,
-    metadata: {
-      apiName: "requiredAttestations",
-      displayName: "requiredAttestations",
-      pluralDisplayName: "requiredAttestations",
+      apiName: "materialAttestations",
+      displayName: "materialAttestations",
+      pluralDisplayName: "materialAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMaterialAttestation,
     metadata: {
-      apiName: "usedByCells",
-      displayName: "usedByCells",
-      pluralDisplayName: "usedByCells",
+      apiName: "pillowLots",
+      displayName: "pillowLots",
+      pluralDisplayName: "pillowLots",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLotInspectedByQc = defineLink({
-  apiName: "lotInspectedByQc",
+export const linkPillowLotHasQcRecord = defineLink({
+  apiName: "pillowLotHasQcRecord",
   one: {
     object: objPillowLot,
     metadata: {
@@ -290,42 +324,65 @@ export const linkLotInspectedByQc = defineLink({
   toMany: {
     object: objQcRecord,
     metadata: {
-      apiName: "inspectedLot",
-      displayName: "inspectedLot",
-      pluralDisplayName: "inspectedLot",
+      apiName: "pillowLot",
+      displayName: "pillowLot",
+      pluralDisplayName: "pillowLot",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLotRecycledViaCertificate = defineLink({
-  apiName: "lotRecycledViaCertificate",
+export const linkProductionCellProcessesPillowLot = defineLink({
+  apiName: "productionCellProcessesPillowLot",
   one: {
-    object: objPillowLot,
+    object: objProductionCell,
     metadata: {
-      apiName: "recyclingCertificates",
-      displayName: "recyclingCertificates",
-      pluralDisplayName: "recyclingCertificates",
+      apiName: "processedPillowLots",
+      displayName: "processedPillowLots",
+      pluralDisplayName: "processedPillowLots",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRecyclingCertificate,
+    object: objPillowLot,
     metadata: {
-      apiName: "sourceLot",
-      displayName: "sourceLot",
-      pluralDisplayName: "sourceLot",
+      apiName: "productionCell",
+      displayName: "productionCell",
+      pluralDisplayName: "productionCell",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCellExposesWorker = defineLink({
-  apiName: "cellExposesWorker",
+export const linkRecyclingCertificateFeedsPillowLot = defineLink({
+  apiName: "recyclingCertificateFeedsPillowLot",
   one: {
-    object: objProductionCell,
+    object: objRecyclingCertificate,
+    metadata: {
+      apiName: "destinationPillowLots",
+      displayName: "destinationPillowLots",
+      pluralDisplayName: "destinationPillowLots",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPillowLot,
+    metadata: {
+      apiName: "recyclingCertificate",
+      displayName: "recyclingCertificate",
+      pluralDisplayName: "recyclingCertificate",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkWorkerExposureRecordLinkedToProductionCell = defineLink({
+  apiName: "workerExposureRecordLinkedToProductionCell",
+  one: {
+    object: objWorkerExposureRecord,
     metadata: {
       apiName: "exposureRecords",
       displayName: "exposureRecords",
@@ -334,47 +391,74 @@ export const linkCellExposesWorker = defineLink({
     },
   },
   toMany: {
-    object: objWorkerExposureRecord,
+    object: objProductionCell,
     metadata: {
-      apiName: "exposureCell",
-      displayName: "exposureCell",
-      pluralDisplayName: "exposureCell",
+      apiName: "productionCell",
+      displayName: "productionCell",
+      pluralDisplayName: "productionCell",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "makuraFoamPillowManufacturingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "makuraFoamPillowManufacturingGovernedRecords",
+      displayName: "makuraFoamPillowManufacturingGovernedRecords",
+      pluralDisplayName: "makuraFoamPillowManufacturingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPillowLot,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "makuraFoamPillowManufacturingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "makuraFoamPillowManufacturingDomainItems",
+      displayName: "makuraFoamPillowManufacturingDomainItems",
+      pluralDisplayName: "makuraFoamPillowManufacturingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPillowLot,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionInitiatePillowLot = defineCreateObjectAction({
   objectType: objPillowLot,
   apiName: "initiate-pillow-lot",
   displayName: "Initiate Pillow Lot",
-  description: "Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.",
+  description: "Creates a new pillow lot with assigned lot code, product SKU, and target quantity.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     lotCode: reqStr(),
     productSku: reqStr(),
-    fillType: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRecordQcInspection = defineCreateObjectAction({
-  objectType: objQcRecord,
-  apiName: "record-qc-inspection",
-  displayName: "Record QC Inspection",
-  description: "Logs a quality control inspection result against a pillow lot, updating the lot status accordingly.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    qcRecordId: reqStr(),
-    inspectionType: reqStr(),
-    passRate: reqDbl(),
+    initiatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -387,13 +471,32 @@ export const actionCertifyMaterialAttestation = defineCreateObjectAction({
   objectType: objMaterialAttestation,
   apiName: "certify-material-attestation",
   displayName: "Certify Material Attestation",
-  description: "Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.",
+  description: "Issues or updates a material attestation with validation digest and FR exclusion flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    attestationId: reqStr(),
     materialType: reqStr(),
     batchCode: reqStr(),
+    attestedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordQcInspection = defineCreateObjectAction({
+  objectType: objQcRecord,
+  apiName: "record-qc-inspection",
+  displayName: "Record QC Inspection",
+  description: "Logs a quality control inspection result including pass rate, defect count, and pass/fail determination.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    inspectedAt: reqTs(),
+    inspectorId: reqStr(),
+    passRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -406,13 +509,13 @@ export const actionIssueRecyclingCertificate = defineCreateObjectAction({
   objectType: objRecyclingCertificate,
   apiName: "issue-recycling-certificate",
   displayName: "Issue Recycling Certificate",
-  description: "Issues a take-back recycling certificate linking a returned lot to its recycled crumb reuse destination.",
+  description: "Issues a take-back recycling certificate linking recycled crumb to a destination pillow lot.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    certificateId: reqStr(),
-    sourceLotCode: reqStr(),
-    recoveredCrumbWeightKg: reqDbl(),
+    certificateCode: reqStr(),
+    issuedAt: reqTs(),
+    recycledWeightKg: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -425,13 +528,13 @@ export const actionLogWorkerExposure = defineCreateObjectAction({
   objectType: objWorkerExposureRecord,
   apiName: "log-worker-exposure",
   displayName: "Log Worker Exposure",
-  description: "Records a chemical or physical exposure event for a worker operating within a production cell.",
+  description: "Records a worker's chemical or physical exposure event with level measurement and follow-up flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    exposureRecordId: reqStr(),
     workerId: reqStr(),
     exposureType: reqStr(),
+    exposureLevel: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

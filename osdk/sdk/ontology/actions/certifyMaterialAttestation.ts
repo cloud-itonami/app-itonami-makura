@@ -11,16 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyMaterialAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     attestedAt: {
       displayName: 'AttestedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     batchCode: {
@@ -29,11 +23,11 @@ export namespace certifyMaterialAttestation {
       nullable: false;
       type: 'string';
     };
-    brominatedFrExcluded: {
-      displayName: 'BrominatedFrExcluded';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,22 +53,40 @@ export namespace certifyMaterialAttestation {
       nullable: false;
       type: 'string';
     };
-    fragranceAdditiveExcluded: {
-      displayName: 'FragranceAdditiveExcluded';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
+    isBrominatedFrExcluded: {
+      displayName: 'IsBrominatedFrExcluded';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     materialType: {
       displayName: 'MaterialType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recycledContentPercent: {
+      displayName: 'RecycledContentPercent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,16 +104,14 @@ export namespace certifyMaterialAttestation {
   };
 
   /**
-   * Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.
+   * Issues or updates a material attestation with validation digest and FR exclusion flag.
    */
   export interface Params {
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
-
-    readonly attestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly attestedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly batchCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly brominatedFrExcluded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +121,17 @@ export namespace certifyMaterialAttestation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fragranceAdditiveExcluded?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isBrominatedFrExcluded?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly materialType: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recycledContentPercent?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace certifyMaterialAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.
+     * Issues or updates a material attestation with validation digest and FR exclusion flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyMaterialAttestation.Params,
@@ -140,30 +156,32 @@ export namespace certifyMaterialAttestation {
 }
 
 /**
- * Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.
+ * Issues or updates a material attestation with validation digest and FR exclusion flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationId
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} attestedAt
  * @param {ActionParam.PrimitiveType<"string">} batchCode
- * @param {ActionParam.PrimitiveType<"boolean">} [brominatedFrExcluded]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} [fragranceAdditiveExcluded]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBrominatedFrExcluded]
  * @param {ActionParam.PrimitiveType<"string">} materialType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [recycledContentPercent]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifyMaterialAttestation extends ActionDefinition<certifyMaterialAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyMaterialAttestation';
-    description: 'Records a verified material attestation including brominated-FR exclusion and fragrance-additive exclusion checks.';
+    description: 'Issues or updates a material attestation with validation digest and FR exclusion flag.';
     displayName: 'Certify Material Attestation';
     modifiedEntities: {
       MaterialAttestation: {
