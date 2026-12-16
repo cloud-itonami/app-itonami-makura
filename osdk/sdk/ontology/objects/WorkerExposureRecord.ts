@@ -17,25 +17,33 @@ import type {
 
 export namespace WorkerExposureRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'exposedAt'
     | 'exposureLevel'
-    | 'exposureRecordId'
-    | 'exposureThreshold'
     | 'exposureType'
     | 'governanceStatus'
+    | 'loggedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requiresMedicalFollowUp'
     | 'updatedAt'
     | 'validationDigest'
     | 'workerId';
 
   export interface Links {
-    readonly exposureCell: $SingleLinkAccessor<ProductionCell>;
+    readonly exposureRecords: ProductionCell.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,27 +71,9 @@ export namespace WorkerExposureRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ExposedAt'
-     */
-    readonly exposedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExposureLevel'
      */
     readonly exposureLevel: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExposureRecordId'
-     */
-    readonly exposureRecordId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExposureThreshold'
-     */
-    readonly exposureThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +86,30 @@ export namespace WorkerExposureRecord {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LoggedAt'
+     */
+    readonly loggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresMedicalFollowUp'
+     */
+    readonly requiresMedicalFollowUp: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface WorkerExposureRecord extends $ObjectTypeDefinition {
     strictProps: WorkerExposureRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorkerExposureRecord';
-    description: "A record tracking a worker's chemical or physical exposure during production operations.";
+    description: "A record of a worker's chemical or physical exposure during production, tracked for safety compliance.";
     displayName: 'Worker Exposure Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface WorkerExposureRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      exposureCell: $ObjectMetadata.Link<ProductionCell, false>;
+      exposureRecords: $ObjectMetadata.Link<ProductionCell, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,27 +212,9 @@ export interface WorkerExposureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExposedAt'
-       */
-      exposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExposureLevel'
        */
       exposureLevel: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExposureRecordId'
-       */
-      exposureRecordId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExposureThreshold'
-       */
-      exposureThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,6 +227,30 @@ export interface WorkerExposureRecord extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LoggedAt'
+       */
+      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresMedicalFollowUp'
+       */
+      requiresMedicalFollowUp: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

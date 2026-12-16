@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionCell } from './ProductionCell.js';
+import type { PillowLot } from './PillowLot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,27 @@ import type {
 
 export namespace MaterialAttestation {
   export type PropertyKeys =
-    | 'attestationId'
     | 'attestedAt'
     | 'batchCode'
-    | 'brominatedFrExcluded'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fragranceAdditiveExcluded'
     | 'governanceStatus'
+    | 'isBrominatedFrExcluded'
     | 'materialType'
+    | 'ontologyVerificationState'
+    | 'recycledContentPercent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedByCells: $SingleLinkAccessor<ProductionCell>;
+    readonly pillowLots: $SingleLinkAccessor<PillowLot>;
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationId'
-     */
-    readonly attestationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +53,9 @@ export namespace MaterialAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'BrominatedFrExcluded'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly brominatedFrExcluded: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +83,39 @@ export namespace MaterialAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FragranceAdditiveExcluded'
-     */
-    readonly fragranceAdditiveExcluded: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'IsBrominatedFrExcluded'
+     */
+    readonly isBrominatedFrExcluded: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'MaterialType'
      */
     readonly materialType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecycledContentPercent'
+     */
+    readonly recycledContentPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
     strictProps: MaterialAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaterialAttestation';
-    description: 'A verified attestation record for a raw or intermediate material batch used in pillow production.';
+    description: 'A certified attestation for a raw or intermediate material batch (fabric, foam, polyol, isocyanate) used in pillow production.';
     displayName: 'Material Attestation';
     icon: {
       type: 'blueprint';
@@ -153,24 +167,18 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedByCells: $ObjectMetadata.Link<ProductionCell, false>;
+      pillowLots: $ObjectMetadata.Link<PillowLot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationId'
-       */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +194,9 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BrominatedFrExcluded'
+       *   display name: 'CanonicalTargetId'
        */
-      brominatedFrExcluded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +224,39 @@ export interface MaterialAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FragranceAdditiveExcluded'
-       */
-      fragranceAdditiveExcluded: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'IsBrominatedFrExcluded'
+       */
+      isBrominatedFrExcluded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'MaterialType'
        */
       materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecycledContentPercent'
+       */
+      recycledContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

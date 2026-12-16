@@ -17,49 +17,51 @@ import type {
 
 export namespace RecyclingCertificate {
   export type PropertyKeys =
-    | 'certificateId'
-    | 'certifiedAt'
-    | 'closedLoopVerified'
+    | 'canonicalTargetId'
+    | 'certificateCode'
     | 'createdAt'
+    | 'destinationLotId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recoveredCrumbWeightKg'
-    | 'reusedInLotCode'
-    | 'sourceLotCode'
+    | 'isClosedLoop'
+    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'recycledWeightKg'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceLot: $SingleLinkAccessor<PillowLot>;
+    readonly destinationPillowLots: PillowLot.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificateId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificateId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertifiedAt'
+     *   display name: 'CertificateCode'
      */
-    readonly certifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClosedLoopVerified'
-     */
-    readonly closedLoopVerified: $PropType['boolean'] | undefined;
+    readonly certificateCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DestinationLotId'
+     */
+    readonly destinationLotId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +89,33 @@ export namespace RecyclingCertificate {
     /**
      *   property status: active
      *
-     *   display name: 'RecoveredCrumbWeightKg'
+     *   display name: 'IsClosedLoop'
      */
-    readonly recoveredCrumbWeightKg: $PropType['double'] | undefined;
+    readonly isClosedLoop: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReusedInLotCode'
+     *   display name: 'IssuedAt'
      */
-    readonly reusedInLotCode: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLotCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceLotCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecycledWeightKg'
+     */
+    readonly recycledWeightKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface RecyclingCertificate extends $ObjectTypeDefinition {
     strictProps: RecyclingCertificate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RecyclingCertificate';
-    description: 'A certificate documenting the take-back and recycling of a pillow lot under the closed-loop G13 chain.';
+    description: 'A certificate issued for take-back recycling of end-of-life pillows, tracking recycled crumb reuse.';
     displayName: 'Recycling Certificate';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface RecyclingCertificate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceLot: $ObjectMetadata.Link<PillowLot, false>;
+      destinationPillowLots: $ObjectMetadata.Link<PillowLot, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,27 +182,27 @@ export interface RecyclingCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CertificateId'
+       *   display name: 'CanonicalTargetId'
        */
-      certificateId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertifiedAt'
+       *   display name: 'CertificateCode'
        */
-      certifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClosedLoopVerified'
-       */
-      closedLoopVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      certificateCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DestinationLotId'
+       */
+      destinationLotId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +230,33 @@ export interface RecyclingCertificate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecoveredCrumbWeightKg'
+       *   display name: 'IsClosedLoop'
        */
-      recoveredCrumbWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      isClosedLoop: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReusedInLotCode'
+       *   display name: 'IssuedAt'
        */
-      reusedInLotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLotCode'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceLotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecycledWeightKg'
+       */
+      recycledWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

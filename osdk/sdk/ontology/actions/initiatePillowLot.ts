@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiatePillowLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedQuantity: {
+      displayName: 'CompletedQuantity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,17 +47,23 @@ export namespace initiatePillowLot {
       nullable: false;
       type: 'string';
     };
-    fillType: {
-      displayName: 'FillType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    initiatedAt: {
+      displayName: 'InitiatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    isClosed: {
+      displayName: 'IsClosed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     lotCode: {
       displayName: 'LotCode';
@@ -53,11 +71,11 @@ export namespace initiatePillowLot {
       nullable: false;
       type: 'string';
     };
-    productionDate: {
-      displayName: 'ProductionDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     productSku: {
       displayName: 'ProductSku';
@@ -65,17 +83,17 @@ export namespace initiatePillowLot {
       nullable: false;
       type: 'string';
     };
-    recycledCrumbPercent: {
-      displayName: 'RecycledCrumbPercent';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    shellMaterial: {
-      displayName: 'ShellMaterial';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    targetQuantity: {
+      displayName: 'TargetQuantity';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,13 @@ export namespace initiatePillowLot {
   };
 
   /**
-   * Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.
+   * Creates a new pillow lot with assigned lot code, product SKU, and target quantity.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedQuantity?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +125,21 @@ export namespace initiatePillowLot {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fillType: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly initiatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly isClosed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lotCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly productionDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly productSku: ActionParam.PrimitiveType<'string'>;
 
-    readonly recycledCrumbPercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shellMaterial?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetQuantity?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace initiatePillowLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.
+     * Creates a new pillow lot with assigned lot code, product SKU, and target quantity.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiatePillowLot.Params,
@@ -140,30 +164,33 @@ export namespace initiatePillowLot {
 }
 
 /**
- * Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.
+ * Creates a new pillow lot with assigned lot code, product SKU, and target quantity.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [completedQuantity]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fillType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} initiatedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isClosed]
  * @param {ActionParam.PrimitiveType<"string">} lotCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [productionDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} productSku
- * @param {ActionParam.PrimitiveType<"double">} [recycledCrumbPercent]
- * @param {ActionParam.PrimitiveType<"string">} [shellMaterial]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [targetQuantity]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiatePillowLot extends ActionDefinition<initiatePillowLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiatePillowLot';
-    description: 'Creates a new pillow lot record and sets status to in-production, linking to the designated production cells.';
+    description: 'Creates a new pillow lot with assigned lot code, product SKU, and target quantity.';
     displayName: 'Initiate Pillow Lot';
     modifiedEntities: {
       PillowLot: {
